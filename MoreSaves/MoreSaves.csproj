@@ -8,6 +8,7 @@
 		<TargetFramework>netstandard2.1</TargetFramework>
 		<LangVersion>preview</LangVersion>
 		<Nullable>enable</Nullable>
+		<NeutralLanguage>EN</NeutralLanguage>
 		<EnableNETAnalyzers>True</EnableNETAnalyzers>
 		<AnalysisMode>recommended</AnalysisMode>
 		<!-- Ignore warning about processor architecture mismatch with PlayMaker ConditionalExpression -->
@@ -48,8 +49,9 @@
 	</ItemGroup>
 	<Target Name="CopyAndPackageMod" AfterTargets="PostBuildEvent">
 		<ItemGroup>
-			<Binaries Include="$(TargetPath)" LocalDir="/" PackDir="/" />
-			<Binaries Include="$(TargetDir)/$(TargetName).pdb" LocalDir="/" PackDir="/" />
+			<Binaries Include="$(TargetPath)" LocalDir="/" PackDir="plugins" />
+			<Binaries Include="$(TargetDir)/$(TargetName).pdb" LocalDir="/" PackDir="plugins" />
+			<Binaries Include="languages/*.json" LocalDir="languages" PackDir="plugins/languages" />
 		</ItemGroup>
 		<PropertyGroup>
 			<ThunderstoreDir>$(ProjectDir)/../thunderstore</ThunderstoreDir>

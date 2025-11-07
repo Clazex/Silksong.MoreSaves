@@ -1,0 +1,7 @@
+{
+	"CopyIdle": "Copy Save",
+	"CopySelect": "Select Save to Copy",
+	"SaveIndex": "#{0}",
+	"SaveIndexWithName": "#{0} ({1})",
+	"CopySelected": "Copied Save {0}"
+}

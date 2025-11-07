@@ -54,9 +54,9 @@ internal sealed class CopySaveController: MonoBehaviour {
 	}
 
 	private static string GetText() => State switch {
-		ClipboardState.Idle => Lang.Get("CopyIdle"),
-		ClipboardState.CopySelect => Lang.Get("CopySelect"),
-		ClipboardState.PasteSelect => string.Format(Lang.Get("CopySelected"), SaveName),
+		ClipboardState.Idle => Lang.CopyIdle,
+		ClipboardState.CopySelect => Lang.CopySelect,
+		ClipboardState.PasteSelect => Lang.CopySelected(SaveName),
 		_ => throw new InvalidOperationException()
 	};
 

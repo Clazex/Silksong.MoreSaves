@@ -7,6 +7,7 @@ using HarmonyLib;
 namespace MoreSaves;
 
 [BepInAutoPlugin(id: "dev.clazex.moresaves")]
+[BepInDependency("org.silksong-modding.i18n")]
 public sealed partial class MoreSavesPlugin : BaseUnityPlugin {
 	public static MoreSavesPlugin Instance { get; private set; } = null!;
 

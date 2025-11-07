@@ -22,8 +22,8 @@ internal static class SaveClipboard {
 	private static SaveGameData? data = null;
 
 	internal static string SaveName => name == AutoSaveName.NONE
-		? string.Format(Lang.Get("SaveIndex"), saveIndex)
-		: string.Format(Lang.Get("SaveIndexWithName"), saveIndex, GameManager.GetFormattedAutoSaveNameString(name));
+		? Lang.SaveIndex(saveIndex)
+		: Lang.SaveIndexWithName(saveIndex, GameManager.GetFormattedAutoSaveNameString(name));
 
 	internal static void StartCopy() {
 		if (State == ClipboardState.Idle) {
