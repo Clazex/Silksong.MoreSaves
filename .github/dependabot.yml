@@ -9,6 +9,11 @@ updates:
       - dependency-name: HarmonyX
       - dependency-name: UnityEngine.Modules
     groups:
+      silksong-libraries:
+        patterns:
+          - Silksong.*
+        exclude-patterns:
+          - Silksong.GameLibs 
       nuget-minor-patch:
         patterns:
           - "*"
