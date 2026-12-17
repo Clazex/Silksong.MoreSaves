@@ -1,14 +1,29 @@
-version: 2    
+version: 2
 updates:
-  - directory: /
-    package-ecosystem: nuget
+  - package-ecosystem: nuget
+    directory: /
+    commit-message:
+      prefix: "chore(deps): "
     ignore:
       - dependency-name: BepInEx.Core
       - dependency-name: HarmonyX
       - dependency-name: UnityEngine.Modules
+    groups:
+      nuget-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
     schedule:
       interval: daily
-  - directory: /
-    package-ecosystem: github-actions
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
       interval: daily
+    commit-message:
+      prefix: "ci(deps): "
+    groups:
+      actions:
+        patterns:
+          - "*"
