@@ -5,7 +5,7 @@ namespace MoreSaves;
 internal sealed class NavigationActionSet : PlayerActionSet {
 	// InputHandler is (probably) not inited when initing this.
 	// A Reload call is necessary to actually setup this, which is taken care
-	// of by PageNavigator.Awake.
+	// of by SavePageNavigator.Awake.
 	internal static NavigationActionSet Instance { get; private set; } = new();
 
 	internal static void Reload() => Instance = new();

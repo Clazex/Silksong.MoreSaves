@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-	<!-- 
+	<!--
 		Imports silksong path properties only if present in order to allow CI builds. The file should be gitignored.
 		If you are checking out from git and need to create a new one, you can use `dotnet new silksongpath` to generate one.
 	-->
@@ -12,8 +12,9 @@
 		<NeutralLanguage>EN</NeutralLanguage>
 		<EnableNETAnalyzers>True</EnableNETAnalyzers>
 		<AnalysisMode>recommended</AnalysisMode>
-		<!-- Ignore warning about processor architecture mismatch with PlayMaker ConditionalExpression -->
-		<NoWarn>$(NoWarn);MSB3270</NoWarn>
+		<!-- MSB3270: Ignore warning about processor architecture mismatch with PlayMaker ConditionalExpression -->
+		<!-- HARMONIZE001&002: Ignore rules that produce false negatives -->
+		<NoWarn>$(NoWarn);MSB3270;HARMONIZE001;HARMONIZE002</NoWarn>
 		<RestorePackagesWithLockFile>True</RestorePackagesWithLockFile>
 		<!-- CI environment variable is automatically set by GitHub actions -->
 		<RestoreLockedMode Condition="'$(CI)' == 'true'">True</RestoreLockedMode>

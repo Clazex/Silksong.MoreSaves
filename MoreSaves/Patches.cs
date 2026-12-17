@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 namespace MoreSaves;
 
+[HarmonyPatch]
 internal static class Patches {
 	[HarmonyPatch(typeof(UIManager), nameof(UIManager.Start))]
 	[HarmonyWrapSafe]

@@ -10,7 +10,7 @@ namespace MoreSaves;
 internal sealed class CopySaveController: MonoBehaviour {
 	internal static CopySaveController Instance {
 		get => field != null ? field : throw new InvalidOperationException("instance not present");
-		private set => field = value;
+		private set;
 	}
 
 	internal static void Setup(UIManager ui) {
